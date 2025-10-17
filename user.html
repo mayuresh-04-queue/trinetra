@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Trinetra — User Dashboard</title>
+<link href="css/style.css" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body class="page-bg min-h-screen">
+
+<!-- Header -->
+<header class="topbar">
+  <div>
+    <h1 id="greeting" class="text-2xl font-bold"></h1>
+    <p id="subGreeting" class="text-sm text-gray-700"></p>
+  </div>
+  <div class="flex items-center gap-3">
+    <button id="calmBtn" class="btn-ghost">Calm Corner 🌿</button>
+    <button id="logout" class="btn-logout">Logout</button>
+  </div>
+  <button id="themeToggle" class="btn-ghost">🌙 Dark Mode</button>
+
+</header>
+
+<main class="container mx-auto py-6 px-4 space-y-6">
+
+  <!-- Mood card -->
+  <section class="card p-6">
+    <h2 class="text-xl font-bold mb-3">How are you feeling today? 🎭</h2>
+
+    <div class="flex flex-wrap gap-4 mb-3" id="emojiRow">
+      <!-- emoji buttons inserted in JS for consistent data -->
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
+      <input id="moodDate" type="date" class="input" />
+      <select id="timeOfDay" class="input">
+        <option value="">Time of day</option>
+        <option value="Morning">Morning</option>
+        <option value="Night">Night</option>
+      </select>
+      <input id="moodText" type="text" placeholder="I feel..." class="input" />
+    </div>
+
+    <div class="flex gap-3">
+      <button id="saveMood" class="btn-primary flex-1">Save Mood 💾</button>
+      <button id="saveMoodQuick" class="btn-ghost">Quick Save</button>
+    </div>
+
+    <p id="saveMsg" class="mt-3 text-sm text-green-600"></p>
+  </section>
+
+  <!-- Affirmation -->
+  <section class="card p-6">
+    <h3 class="text-lg font-bold">Daily Affirmation ✨</h3>
+    <p id="affirmation" class="mt-3 text-lg"></p>
+    <div id="affirmation" class="text-xl font-bold text-center p-4 
+    text-white bg-gradient-to-r from-blue-400 via-green-300 to-pink-400
+    rounded-xl shadow-lg transform transition-all duration-500
+    animate-bounce hover:scale-105 cursor-pointer">
+</div>
+
+  </section>
+  
+
+  <!-- Chart + past moods -->
+  <section class="grid md:grid-cols-2 gap-6">
+    <div class="card p-6">
+      <h3 class="text-lg font-bold mb-3">Mood Analytics</h3>
+      <canvas id="moodChart"></canvas>
+    </div>
+
+    <div class="card p-6">
+      <h3 class="text-lg font-bold mb-3">Past Mood Logs (latest 12)</h3>
+      <div id="moodLogs" class="space-y-3 max-h-72 overflow-auto"></div>
+    </div>
+  </section>
+
+  <!-- Journal -->
+  <section class="card p-6">
+    <h3 class="text-lg font-bold mb-2">Journal / Reflection</h3>
+    <textarea id="journalText" rows="4" class="input" placeholder="Write a reflection..."></textarea>
+    <div class="flex gap-3 mt-3">
+      <button id="saveJournal" class="btn-primary">Save Reflection 🪶</button>
+      <button id="clearJournal" class="btn-ghost">Clear All</button>
+    </div>
+    <div id="journalList" class="mt-4 space-y-3 max-h-48 overflow-auto"></div>
+  </section>
+
+  <!-- Counsellors -->
+  <section class="card p-6">
+    <h3 class="text-lg font-bold mb-3">Connect with a Counsellor 💬</h3>
+    <div id="counsellorList" class="grid md:grid-cols-3 gap-3"></div>
+  </section>
+
+</main>
+
+<!-- Calm Corner modal -->
+ <!-- 🔙 Back to Dashboard Button -->
+<div class="flex justify-end mb-4">
+  <button id="backToDashboard" 
+    class="px-4 py-2 bg-gradient-to-r from-red-400 to-pink-500 text-white rounded-xl hover:scale-105 transition-transform font-semibold shadow-lg">
+    ← Back to Dashboard
+  </button>
+</div>
+
+<div id="calmModal" class="modal hidden">
+  <div id="calmZone" class="mt-10 p-6 rounded-2xl bg-white/20 backdrop-blur-md shadow-lg overflow-y-auto max-h-[80vh] scroll-smooth">
+
+  <div class="modal-content">
+    <button id="closeCalm" class="modal-close">✕</button>
+    <h3 class="text-xl font-bold mb-3">Calm Corner !! 🌿</h3>
+    <!-- 🌞 Extra Fun Activities -->
+<div id="funActivities" class="mt-10 p-6 rounded-2xl bg-white/20 backdrop-blur-md shadow-lg">
+  <h2 class="text-2xl font-bold text-white mb-4"> Fun & Positive Activities</h2>
+
+  <!-- Gratitude Journal -->
+  <div class="mb-6">
+    <h3 class="text-xl font-semibold">🌸 Gratitude Journal</h3>
+    <textarea id="gratitudeInput" placeholder="What are 3 things you’re grateful for today that made you happy?" 
+      class="w-full p-3 rounded-xl mt-3 text-black font-semibold shadow-md focus:ring-2 focus:ring-pink-400 outline-none"></textarea>
+    <button id="saveGratitude" class="mt-3 px-4 py-2 bg-gradient-to-r from-pink-400 to-yellow-400 rounded-xl hover:scale-105 transition-transform">
+      Save Gratitude 💌
+    </button>
+    <ul id="gratitudeList" class="mt-4 space-y-2 text-white text-lg"></ul>
+  </div>
+
+  <!-- Daily Positivity Quote -->
+  <!-- <div class="mb-6">
+    <h3 class="text-xl font-semibold">😇 Daily Positivity Quote</h3>
+    <p id="dailyQuote" class="text-lg italic mt-3 text-white"></p>
+    <button id="newQuote" class="mt-3 px-4 py-2 bg-gradient-to-r from-green-400 to-blue-400 rounded-xl hover:scale-105 transition-transform">
+      New Quote 💫
+    </button>
+  </div> -->
+
+  <!-- Stress Buster -->
+  <div class="mb-6 text-center">
+    <h3 class="text-xl font-semibold mb-3">💥 Stress Buster Game</h3>
+    <p class="text-white mb-3">Tap the bubble as fast as you can before it disappears!</p>
+    <button id="stressButton" class="px-6 py-3 text-lg font-bold text-white bg-gradient-to-r from-purple-500 to-pink-500 rounded-full hover:scale-110 transition-transform">
+      🎈 POP ME!
+    </button>
+    <p id="stressResult" class="mt-3 text-white"></p>
+  </div>
+
+  <!-- Mood Booster Playlist -->
+  <div>
+    <h3 class="text-xl font-semibold mb-2">🎶 Calm Music for You</h3>
+    <iframe id="musicFrame" width="100%" height="180" 
+      src="https://www.youtube.com/embed/2OEL4P1Rz04?autoplay=0&mute=0" 
+      class="rounded-xl shadow-lg border-2 border-white"></iframe>
+  </div>
+</div>
+
+
+    <!-- Breathing -->
+    <div class="mb-4">
+      <h4 class="font-semibold">Breathing (1-2-3 GO!)</h4>
+      <div id="bubble" class="bubble"></div>
+      <button id="startBreath" class="btn-primary mt-2">Start Breathing</button>
+    </div>
+
+    <!-- Doodle -->
+    <div class="mb-4">
+      <h4 class="font-semibold">Doodle Pad</h4>
+      <canvas id="doodle" class="w-full border rounded" width="800" height="300"></canvas>
+      <div class="flex gap-2 mt-2">
+        <button id="saveDoodle" class="btn-primary">Save Doodle</button>
+        <button id="clearDoodle" class="btn-ghost">Clear</button>
+      </div>
+    </div>
+
+    <!-- Humming (simulate) -->
+    <div>
+      <h4 class="font-semibold">Humming Relax</h4>
+      <button id="startHumming" class="btn-primary mt-2">Start Humming</button>
+      <div id="hummingWave" class="mt-3"></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/user.js"></script>
+
+
+
+<!-- 🌿 Calm Corner Section -->
+<!--  -->
+
+
+</body>
+</html>
+
+//

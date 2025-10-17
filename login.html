@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trinetra - Login</title>
+<link href="css/style.css" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-r from-pink-400 via-purple-400 to-blue-400 min-h-screen flex items-center justify-center">
+
+<div class="bg-white/30 p-10 rounded-3xl shadow-lg backdrop-blur-md w-full max-w-md">
+    <h1 class="text-3xl font-bold mb-6 text-center">Trinetra Login</h1>
+    <form id="loginForm" class="flex flex-col gap-4">
+        <input type="text" id="username" placeholder="Enter your name" class="p-3 rounded-xl text-black font-semibold" required>
+        <select id="role" class="p-3 rounded-xl text-black font-semibold" required>
+            <option value="">Select Role</option>
+            <option value="user">User</option>
+            <option value="counsellor">Counsellor</option>
+        </select>
+        <button type="submit" class="bg-yellow-300 font-bold p-3 rounded-xl hover:scale-105">Login</button>
+    </form>
+</div>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const username = document.getElementById('username').value.trim();
+    const role = document.getElementById('role').value;
+    if(username && role){
+        localStorage.setItem('trinetraCurrentUser', JSON.stringify({name:username, role}));
+        if(role === 'user') window.location.href = 'user.html';
+        else if(role === 'counsellor') window.location.href = 'admin.html';
+    }
+});
+</script>
+
+</body>
+</html>

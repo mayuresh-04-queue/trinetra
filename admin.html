@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Trinetra — Admin</title>
+<link href="css/style.css" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="page-bg min-h-screen">
+<button id="themeToggle" class="btn-ghost">🌙 Dark Mode</button>
+
+<nav class="topbar">
+  <div><h1 class="text-2xl font-bold">Trinetra — Counsellor Panel</h1></div>
+  <div class="flex gap-3">
+    <button id="refreshAdmin" class="btn-ghost">Refresh</button>
+    <button id="adminLogout" class="btn-logout">Logout</button>
+  </div>
+</nav>
+
+<main class="container mx-auto p-6 space-y-6">
+  <section class="flex gap-6">
+    <div class="card p-4 flex-1">
+      <h3 class="font-bold">Total Entries</h3>
+      <p id="totalEntries" class="text-3xl font-extrabold mt-2"></p>
+    </div>
+    <div class="card p-4 flex-1">
+      <h3 class="font-bold">Morning / Night</h3>
+      <p id="morningNight" class="mt-2"></p>
+    </div>
+    <div class="card p-4 flex-1">
+      <h3 class="font-bold">Counsellor Requests</h3>
+      <p id="reqCount" class="mt-2"></p>
+    </div>
+  </section>
+
+  <section class="grid md:grid-cols-2 gap-6">
+    <div class="card p-4">
+      <h3 class="font-bold mb-3">All Moods (latest first)</h3>
+      <div id="allMoodsList" class="space-y-3 max-h-96 overflow-auto"></div>
+    </div>
+
+    <div class="card p-4">
+      <h3 class="font-bold mb-3">Mood Distribution</h3>
+      <canvas id="adminPie"></canvas>
+      <h3 class="font-bold mt-4 mb-2">Trend (last 12)</h3>
+      <canvas id="adminLine"></canvas>
+    </div>
+  </section>
+</main>
+
+<footer class="text-center py-4">© 2025 Trinetra</footer>
+
+<script src="js/admin.js"></script>
+</body>
+</html>
